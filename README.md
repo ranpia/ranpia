@@ -33,6 +33,15 @@ Java와 Spring으로 인증과 데이터 조회 API를 개발했습니다. 법�
 
 [▶ MoleLaw 구동 영상](https://drive.google.com/file/d/1ZUu3FD2njk2aI4vAd9R_jOb5f5j6t2xe/view?usp=drive_link) · [설계와 실험 결과](포트폴리오_김정현.md#molelaw) · [팀 저장소](https://github.com/24Sahmyook-Team-s1/MoleLaw_backend) · [개인 개발 브랜치](https://github.com/ranpia/MoleLaw_backend/tree/dev)
 
+### GRE · 해외 직구 환불 대응 자동화
+
+해외 직구에서 문제가 생겼을 때, 거래 증빙을 바탕으로 사건을 분석하고 판매자에게 보낼 이메일 초안을 만드는 서비스입니다.
+
+- Java와 Spring AI로 여러 에이전트의 실행 결과를 상태로 관리하고, 중앙 AI가 다음 작업을 판단하도록 설계했습니다. 이메일 초안 확정과 실제 발송 요청은 분리했습니다.
+- 사진 분석에서는 DB의 중복 실행 방지와 취소된 작업의 결과 저장 방지를 유지하면서, 모델 호출 중 공유 Java 락을 잡지 않도록 변경했습니다. 서로 다른 사진 요청이 겹쳐 처리되는지는 모델 대역 테스트로 확인했습니다.
+
+[백엔드 저장소](https://github.com/team-refund/gre-backend) · [사진 분석 변경과 테스트](https://github.com/team-refund/gre-backend/commit/eec412e8f3e8897507b1143a35e2a9801b6a7f60)
+
 ## 보조 프로젝트
 
 | 프로젝트 | 주요 작업 | 더 보기 |
