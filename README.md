@@ -1,6 +1,6 @@
 # 김정현 | Java·Spring 백엔드 개발자
 
-Java와 Spring으로 인증과 데이터 조회 API를 개발했습니다. 법률 상담 서비스 MoleLaw에서 법령 검색을 맡았고, 개인 재구축에서는 검색이 놓친 근거를 다음 설계와 평가에 반영하고 있습니다.
+Java와 Spring으로 백엔드를 개발하는 김정현입니다. 해외 직구 환불 서비스 GRE에서 AI 분석을 비동기로 실행하고, 사용자가 분석을 다시 시작해도 이전 응답이 새 결과를 덮어쓰지 않도록 설계했습니다.
 
 [상세 포트폴리오](포트폴리오_김정현.md) · [이메일](mailto:richard.kim146@gmail.com)
 
@@ -13,6 +13,7 @@ Java와 Spring으로 인증과 데이터 조회 API를 개발했습니다. 법�
 | 기술 | 이해하고 사용한 범위 |
 | --- | --- |
 | Java · Spring Boot · Spring MVC | 요청 검증, 컨트롤러·서비스·저장소의 역할 분리, 입력 스트림을 이용한 파일 응답까지 구현했습니다. |
+| MyBatis · PostgreSQL | 조건부 갱신으로 실행 권한을 확인하고, 행 잠금으로 결과 저장과 취소 순서를 제어했습니다. |
 | Spring Data JPA · Oracle · MySQL | 엔티티 관계와 조건 조회를 다루고, DB별 데이터소스·영속성 컨텍스트·트랜잭션 매니저를 구성했습니다. |
 | Spring Security · OAuth2 · JWT · Redis | 외부 로그인 결과와 서비스 가입 상태를 연결하고, Access 검증과 Refresh 회전·폐기를 구현했습니다. |
 | Spring AI · Qdrant · OpenAI API | 모델 호출, 임베딩, 벡터 후보 검색, 도구 호출을 연결하고 후보 재정렬과 추가 검색을 따로 평가했습니다. |
@@ -21,6 +22,18 @@ Java와 Spring으로 인증과 데이터 조회 API를 개발했습니다. 법�
 [기술별 이해와 구현 범위](포트폴리오_김정현.md#주요-기술)
 
 ## 대표 프로젝트
+
+### GRE · 해외 직구 환불 대응 자동화
+
+**팀장 · 오케스트레이션, 사건 관리, SSE, Gmail 연동**  
+Java 21 · Spring Boot · Spring AI · MyBatis · PostgreSQL
+
+거래 증빙과 판매자 정책을 검토해 환불 요청 메일을 작성합니다. AI가 추가 자료 요청과 초안 작성 중 다음 작업을 선택하고, 사용자가 승인한 메일만 발송합니다.
+
+- **실행 제어** · 분석마다 실행 ID를 부여하고, 결과를 저장하기 직전에 실행 상태를 다시 확인해 취소된 작업의 쓰기를 차단했습니다.
+- **부하 시험** · 팀에서 실제 외부 API로 7,200건을 시험해 7,013건이 정상 완료됐습니다. 200워커 재시험에서 DB 커넥션 풀을 10개에서 30개로 늘린 뒤 최대 대기 수가 19개에서 0개로 줄었습니다.
+
+[상세 포트폴리오](포트폴리오_김정현.md#gre) · [취소와 동시성](포트폴리오_김정현.md#gre-run) · [부하 시험](포트폴리오_김정현.md#gre-load) · [백엔드](https://github.com/team-refund/gre-backend)
 
 ### MoleLaw · AI 법률 상담 서비스
 
@@ -32,15 +45,6 @@ Java와 Spring으로 인증과 데이터 조회 API를 개발했습니다. 법�
 [![MoleLaw 상담 시작 화면. 클릭하면 구동 영상 열기](docs/molelaw/molelaw-demo-home.jpg)](https://drive.google.com/file/d/1ZUu3FD2njk2aI4vAd9R_jOb5f5j6t2xe/view?usp=drive_link)
 
 [▶ MoleLaw 구동 영상](https://drive.google.com/file/d/1ZUu3FD2njk2aI4vAd9R_jOb5f5j6t2xe/view?usp=drive_link) · [설계와 실험 결과](포트폴리오_김정현.md#molelaw) · [팀 저장소](https://github.com/24Sahmyook-Team-s1/MoleLaw_backend) · [개인 개발 브랜치](https://github.com/ranpia/MoleLaw_backend/tree/dev)
-
-### GRE · 해외 직구 환불 대응 자동화
-
-해외 직구에서 문제가 생겼을 때, 거래 증빙을 바탕으로 사건을 분석하고 판매자에게 보낼 이메일 초안을 만드는 서비스입니다.
-
-- Java와 Spring AI로 여러 에이전트의 실행 결과를 상태로 관리하고, 중앙 AI가 다음 작업을 판단하도록 설계했습니다. 이메일 초안 확정과 실제 발송 요청은 분리했습니다.
-- 사진 분석에서는 DB의 중복 실행 방지와 취소된 작업의 결과 저장 방지를 유지하면서, 모델 호출 중 공유 Java 락을 잡지 않도록 변경했습니다. 서로 다른 사진 요청이 겹쳐 처리되는지는 모델 대역 테스트로 확인했습니다.
-
-[백엔드 저장소](https://github.com/team-refund/gre-backend) · [사진 분석 변경과 테스트](https://github.com/team-refund/gre-backend/commit/eec412e8f3e8897507b1143a35e2a9801b6a7f60)
 
 ## 보조 프로젝트
 
