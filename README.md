@@ -67,7 +67,7 @@ Java 21 · Spring Boot · Spring AI · MyBatis · PostgreSQL
 
 | 프로젝트 | 주요 작업 | 더 보기 |
 | --- | --- | --- |
-| Molecom | Oracle의 영상 메타데이터와 SMB의 DICOM 파일을 조회 API로 연결하고, 사용자·로그 데이터는 MySQL에 저장했습니다. | [상세 사례](포트폴리오_김정현.md#molecom) |
+| Molecom | Oracle의 영상 메타데이터와 SMB의 DICOM 파일을 조회 API로 연결했습니다. HTTP 응답 전에 파일 스트림을 열고 `StreamingResponseBody`로 전송하도록 구현했으며, 사용자·로그 데이터는 MySQL에 저장했습니다. | [상세 사례](포트폴리오_김정현.md#molecom) · [스트리밍 구현 커밋](https://github.com/24Sahmyook-Team-s1/Molecom_backend/commit/de8b487eef10d970aaedddb2433da866dbabc684) |
 | AI Diary | Google 로그인 후 추가 가입 정보를 입력하는 흐름을 구현하고, 상담기관 검색 조건과 월 단위 수집 일정을 추가했습니다. | [상세 사례](포트폴리오_김정현.md#ai-diary) |
 | ThinkTrip | 소셜 로그인과 JWT 인증을 연동하고 월 경계를 넘는 여행 일정의 D-Day 계산을 수정했습니다. | [보조 프로젝트](포트폴리오_김정현.md#보조-프로젝트) |
 | MolePMS | JSP 일정·간트 차트 기능을 맡아 프로젝트별 일정 조회를 연결했습니다. | [조회 변경 커밋](https://github.com/ranpia/molepmsporject/commit/542e925) |
